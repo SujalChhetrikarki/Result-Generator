@@ -14,5 +14,5 @@ $active = $active ?? '';
         <a class="<?= $active === 'attendance' ? 'active' : '' ?>" href="attendance.php">Attendance</a>
         <a class="<?= $active === 'view-results' ? 'active' : '' ?>" href="view-results.php">View Results</a>
     </nav>
-    <a class="logout" href="../logout.php">Logout</a>
+    <a class="logout" href="../logout.php" aria-label="Log out of the result system">Logout</a>
 </aside>

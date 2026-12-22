@@ -19,7 +19,7 @@ $terms = $stmt->fetchAll();
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Portal</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body class="student-page">
-<header class="student-header"><div class="student-brand"><span class="brand-mark small">DR</span><strong>Student Result Portal</strong></div><a class="logout-link" href="../logout.php">Logout</a></header>
+<header class="student-header"><div class="student-brand"><span class="brand-mark small">DR</span><strong>Student Result Portal</strong></div><a class="logout-link" href="../logout.php" aria-label="Log out of the student portal">Logout</a></header>
 <main class="student-main">
 <section class="student-profile">
 <div class="profile-avatar"><?= esc(strtoupper(substr($student['full_name'], 0, 1))) ?></div>

@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </label>
         <button class="btn primary full" type="submit">Sign In</button>
     </form>
-    <p class="login-help">Admin: <strong>admin / admin123</strong></p>
+    <p class="login-help">Use your assigned username and password.</p>
 </main>
 </body>
 </html>
