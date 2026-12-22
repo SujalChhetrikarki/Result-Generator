@@ -51,7 +51,8 @@ $counts = [
                 <li><a href="subjects.php">Add subjects and maximum marks</a></li>
                 <li><a href="terms.php">Create an examination term</a></li>
                 <li><a href="students.php">Register students</a></li>
-                <li><a href="results.php">Enter marks and view report sheets</a></li>
+                <li><a href="results.php">Enter marks</a></li>
+                <li><a href="view-results.php">View and print student report sheets</a></li>
             </ol>
         </section>
         <section class="panel">

@@ -11,6 +11,7 @@ $active = $active ?? '';
         <a class="<?= $active === 'subjects' ? 'active' : '' ?>" href="subjects.php">Subjects</a>
         <a class="<?= $active === 'terms' ? 'active' : '' ?>" href="terms.php">Terms</a>
         <a class="<?= $active === 'results' ? 'active' : '' ?>" href="results.php">Enter Results</a>
+        <a class="<?= $active === 'view-results' ? 'active' : '' ?>" href="view-results.php">View Results</a>
     </nav>
     <a class="logout" href="../logout.php">Logout</a>
 </aside>

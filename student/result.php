@@ -38,6 +38,33 @@ function grade(float $percent): string
     if ($percent >= 40) return 'E';
     return 'F';
 }
+function gradePoint(string $letter): string
+{
+    return match ($letter) {
+        'A' => '4.0',
+        'B' => '3.0',
+        'C' => '2.0',
+        'D' => '1.0',
+        'E' => '0.5',
+        default => '0.0',
+    };
+}
+
+$gradePoints = 0.0;
+$subjectCount = 0;
+foreach ($results as $row) {
+    $subjectPercent = (float) $row['max_marks'] > 0
+        ? ((float) $row['marks'] / (float) $row['max_marks']) * 100
+        : 0;
+    $gradePoints += (float) gradePoint(grade($subjectPercent));
+    $subjectCount++;
+}
+$gpa = $subjectCount > 0 ? $gradePoints / $subjectCount : 0.0;
+
+$birthDate = $student['date_of_birth']
+    ? date('d/m/Y', strtotime($student['date_of_birth']))
+    : '-';
+$issueDate = date('jS F, Y');
 ?>
 <!doctype html>
 <html lang="en">
@@ -45,18 +72,72 @@ function grade(float $percent): string
 <body class="print-page">
 <div class="print-actions"><a class="btn outline" href="dashboard.php">Back</a><button class="btn primary" onclick="window.print()">Print Result</button></div>
 <article class="report-sheet">
-<header class="school-header"><div class="brand-mark">DR</div><div><h1>DIPLOMATIC SCHOOL</h1><p>Academic Result Sheet</p></div></header>
-<section class="student-info">
-<div><span>Student Name</span><strong><?= esc($student['full_name']) ?></strong></div>
-<div><span>Admission Number</span><strong><?= esc($student['admission_number']) ?></strong></div>
-<div><span>Class</span><strong><?= esc($student['class_name'] ? $student['class_name'] . ($student['section'] ? ' - ' . $student['section'] : '') : '-') ?></strong></div>
-<div><span>Term / Year</span><strong><?= esc($term['name'] . ' / ' . $term['academic_year']) ?></strong></div>
+<header class="school-header">
+  <p class="school-tagline">"Education for Excellence"</p>
+  <h1>DIPLOMATIC OPEN SCHOOL</h1>
+  <p class="school-location">ACADEMIC RESULT SHEET</p>
+  <h2><?= esc($term['name']) ?> - <?= esc($term['academic_year']) ?></h2>
+  <p class="grade-label">GRADE SHEET</p>
+</header>
+
+<section class="student-info grade-student-info">
+  <div class="student-name"><span>THE STUDENT</span><strong><?= esc(strtoupper($student['full_name'])) ?></strong></div>
+  <div><span>DATE OF BIRTH</span><strong><?= esc($birthDate) ?></strong></div>
+  <div><span>ROLL NUMBER</span><strong><?= esc(str_pad($student['admission_number'], 2, '0', STR_PAD_LEFT)) ?></strong></div>
 </section>
-<table class="report-table"><thead><tr><th>Subject</th><th>Marks Obtained</th><th>Maximum</th><th>Percentage</th><th>Remark</th></tr></thead><tbody>
-<?php foreach ($results as $row):
-$subjectPercent = (float) $row['max_marks'] > 0 ? ((float) $row['marks'] / (float) $row['max_marks']) * 100 : 0;
-?><tr><td><?= esc($row['subject_name']) ?></td><td><?= number_format((float) $row['marks'], 2) ?></td><td><?= (int) $row['max_marks'] ?></td><td><?= number_format($subjectPercent, 1) ?>%</td><td><?= esc($row['remarks']) ?></td></tr><?php endforeach; ?>
-</tbody></table>
-<section class="summary-row"><div><span>Total Marks</span><strong><?= number_format($total, 2) ?> / <?= number_format($maximum, 2) ?></strong></div><div><span>Overall Percentage</span><strong><?= number_format($percentage, 2) ?>%</strong></div><div><span>Grade</span><strong><?= grade($percentage) ?></strong></div></section>
-<footer class="signatures"><div><span>Class Teacher</span></div><div><span>Principal</span></div></footer>
+
+<table class="grade-table">
+  <thead>
+    <tr>
+      <th>Subjects</th>
+      <th>Credit<br>Hour</th>
+      <th colspan="2">Obtained<br>Grade</th>
+      <th>Final<br>Grade</th>
+      <th>Grade<br>Point</th>
+      <th>Remarks</th>
+    </tr>
+    <tr class="subhead">
+      <th></th><th></th><th>TH</th><th>PR</th><th></th><th></th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+<?php
+$index = 1;
+foreach ($results as $row):
+  $subjectPercent = (float) $row['max_marks'] > 0 ? ((float) $row['marks'] / (float) $row['max_marks']) * 100 : 0;
+  $letter = grade($subjectPercent);
+?>
+    <tr>
+      <td class="subject-cell"><?= str_pad((string) $index++, 2, '0', STR_PAD_LEFT) ?>.&nbsp; <?= esc(strtoupper($row['subject_name'])) ?></td>
+      <td>1</td>
+      <td><?= esc($letter) ?></td>
+      <td>-</td>
+      <td><?= esc(number_format($subjectPercent / 20, 2)) ?></td>
+      <td><?= esc(gradePoint($letter)) ?></td>
+      <td><?= esc($row['remarks'] ?: '-') ?></td>
+    </tr>
+<?php endforeach; ?>
+  </tbody>
+</table>
+
+<div class="gpa-line">GRADE POINT AVERAGE (GPA): <strong><?= number_format($gpa, 2) ?></strong></div>
+
+<table class="progress-table">
+  <thead><tr><th>Progress Report:</th><th>Total Attend<br>Days</th><th>Present Days</th><th>Absent Days</th></tr></thead>
+  <tbody><tr><td></td><td>-</td><td>-</td><td>-</td></tr></tbody>
+</table>
+
+<section class="grade-legend">
+  <p>1.&nbsp;&nbsp; One Credit Hour equals 32 clock hours.</p>
+  <p>2.&nbsp;&nbsp; TH : Theory</p>
+  <p>3.&nbsp;&nbsp; PR : Practical</p>
+  <p>4.&nbsp;&nbsp; *Abs : Absent</p>
+  <p>5.&nbsp;&nbsp; *T : Theory Grade Missing</p>
+  <p>6.&nbsp;&nbsp; *P : Practical Grade Missing</p>
+</section>
+
+<footer class="grade-footer">
+  <div>Date of Issue: <strong><?= esc($issueDate) ?></strong></div>
+  <div class="director-sign">Director / Principal:<span>&nbsp;</span></div>
+</footer>
 </article></body></html>
