@@ -98,7 +98,9 @@ $issueDate = date('jS F, Y');
   <main class="main result-view-main">
     <header class="page-header result-view-header">
       <div><p class="eyebrow">Administration</p><h1>View Student Results</h1></div>
-      <?php if ($student && $term): ?><button class="btn primary" type="button" onclick="window.print()">Print Result</button><?php endif; ?>
+      <?php if ($student && $term): ?>
+        <button class="btn primary print-result-button" type="button" onclick="window.print()">Print Result</button>
+      <?php endif; ?>
     </header>
 
     <form method="get" class="panel filter-form view-result-filter">

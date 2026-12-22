@@ -346,6 +346,10 @@ th { background: #f7f9fc; color: #556176; font-size: 12px; text-transform: upper
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
   .admin-view-results .sidebar,
   .admin-view-results .result-view-header,
   .admin-view-results .view-result-filter,
@@ -362,7 +366,43 @@ th { background: #f7f9fc; color: #556176; font-size: 12px; text-transform: upper
   .admin-view-results .admin-result-sheet {
     width: 100%;
     min-height: 0;
-    height: 275mm;
+    height: auto;
     margin: 0;
+    padding: 8mm 10mm 6mm;
+    border: 2px solid #4aa9d7;
+    page-break-after: avoid;
+    page-break-before: avoid;
+  }
+  .admin-view-results .school-header {
+    padding-bottom: 3mm;
+  }
+  .admin-view-results .school-header h1 {
+    font-size: 24px;
+  }
+  .admin-view-results .grade-student-info {
+    margin: 2mm 0;
+  }
+  .admin-view-results .grade-table tbody td {
+    height: 7mm;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .admin-view-results .gpa-line {
+    margin: 2mm 0;
+  }
+  .admin-view-results .progress-table tbody td {
+    height: 8mm;
+  }
+  .admin-view-results .grade-legend {
+    margin-top: 3mm;
+  }
+  .admin-view-results .grade-legend p {
+    margin: 1mm 0;
+  }
+  .admin-view-results .grade-footer {
+    margin-top: 8mm;
+  }
+  .admin-view-results .print-result-button {
+    display: none;
   }
 }
