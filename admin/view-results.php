@@ -19,6 +19,16 @@ if ($classId) {
     $students = $pdo->query('SELECT s.* FROM students s WHERE s.status="Active" ORDER BY s.full_name')->fetchAll();
 }
 
+$resultCounts = [];
+if ($termId && $students) {
+    $placeholders = implode(',', array_fill(0, count($students), '?'));
+    $stmt = $pdo->prepare("SELECT student_id, COUNT(*) AS result_count FROM results WHERE term_id=? AND student_id IN ({$placeholders}) GROUP BY student_id");
+    $stmt->execute(array_merge([$termId], array_map(fn ($row) => (int) $row['id'], $students)));
+    foreach ($stmt->fetchAll() as $countRow) {
+        $resultCounts[(int) $countRow['student_id']] = (int) $countRow['result_count'];
+    }
+}
+
 $student = null;
 $term = null;
 $results = [];
@@ -93,18 +103,10 @@ $issueDate = date('jS F, Y');
 
     <form method="get" class="panel filter-form view-result-filter">
       <label>Class
-        <select name="class_id" onchange="this.form.submit()">
-          <option value="">All Classes</option>
+        <select name="class_id">
+          <option value="">Select class</option>
           <?php foreach ($classes as $class): ?>
             <option value="<?= (int) $class['id'] ?>" <?= $classId === (int) $class['id'] ? 'selected' : '' ?>><?= esc($class['name'] . ($class['section'] ? ' - ' . $class['section'] : '')) ?></option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-      <label>Student
-        <select name="student_id" required>
-          <option value="">Select student</option>
-          <?php foreach ($students as $row): ?>
-            <option value="<?= (int) $row['id'] ?>" <?= $studentId === (int) $row['id'] ? 'selected' : '' ?>><?= esc($row['full_name']) ?> - <?= esc($row['admission_number']) ?></option>
           <?php endforeach; ?>
         </select>
       </label>
@@ -116,8 +118,52 @@ $issueDate = date('jS F, Y');
           <?php endforeach; ?>
         </select>
       </label>
-      <button class="btn primary" type="submit">View Result</button>
+      <button class="btn primary" type="submit">Show Students</button>
     </form>
+
+    <?php if ($classId && $termId): ?>
+      <section class="panel table-panel student-result-list">
+        <h2>
+          <?php
+          $selectedClassName = '';
+          foreach ($classes as $class) {
+              if ((int) $class['id'] === $classId) {
+                  $selectedClassName = $class['name'] . ($class['section'] ? ' - ' . $class['section'] : '');
+                  break;
+              }
+          }
+          ?>
+          Students - <?= esc($selectedClassName) ?>
+        </h2>
+        <?php if ($students): ?>
+          <table>
+            <thead><tr><th>Roll / Admission No.</th><th>Student Name</th><th>Results Entered</th><th></th></tr></thead>
+            <tbody>
+            <?php foreach ($students as $row):
+              $count = $resultCounts[(int) $row['id']] ?? 0;
+            ?>
+              <tr>
+                <td><?= esc($row['admission_number']) ?></td>
+                <td><strong><?= esc($row['full_name']) ?></strong></td>
+                <td><?= $count > 0 ? esc((string) $count . ' subject(s)') : 'Not entered' ?></td>
+                <td>
+                  <?php if ($count > 0): ?>
+                    <a class="btn primary small" href="view-results.php?class_id=<?= $classId ?>&term_id=<?= $termId ?>&student_id=<?= (int) $row['id'] ?>">View Result</a>
+                  <?php else: ?>
+                    <button class="btn outline small" type="button" disabled>No Result</button>
+                  <?php endif; ?>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+            </tbody>
+          </table>
+        <?php else: ?>
+          <p class="muted">No active students are assigned to this class.</p>
+        <?php endif; ?>
+      </section>
+    <?php elseif (!$classId): ?>
+      <section class="panel"><p class="muted">Select a class and term to view all students.</p></section>
+    <?php endif; ?>
 
     <?php if ($student && $term): ?>
       <?php if (!$results): ?>

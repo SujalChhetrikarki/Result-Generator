@@ -321,10 +321,18 @@ th { background: #f7f9fc; color: #556176; font-size: 12px; text-transform: upper
   margin-right: auto;
 }
 .view-result-filter {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
+}
+.student-result-list {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.student-result-list h2 {
+  margin-bottom: 14px;
 }
 .admin-result-sheet {
   margin-top: 20px;
@@ -340,7 +348,8 @@ th { background: #f7f9fc; color: #556176; font-size: 12px; text-transform: upper
 @media print {
   .admin-view-results .sidebar,
   .admin-view-results .result-view-header,
-  .admin-view-results .view-result-filter {
+  .admin-view-results .view-result-filter,
+  .admin-view-results .student-result-list {
     display: none;
   }
   .admin-view-results {
