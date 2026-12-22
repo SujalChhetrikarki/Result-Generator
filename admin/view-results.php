@@ -83,6 +83,12 @@ $birthDate = $student && $student['date_of_birth']
     ? date('d/m/Y', strtotime($student['date_of_birth']))
     : '-';
 $issueDate = date('jS F, Y');
+$attendance = null;
+if ($studentId && $termId) {
+    $attendanceStmt = $pdo->prepare('SELECT * FROM attendance WHERE student_id=? AND term_id=?');
+    $attendanceStmt->execute([$studentId, $termId]);
+    $attendance = $attendanceStmt->fetch();
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -222,7 +228,7 @@ $issueDate = date('jS F, Y');
         <div class="gpa-line">GRADE POINT AVERAGE (GPA): <strong><?= number_format($gpa, 2) ?></strong></div>
         <table class="progress-table">
           <thead><tr><th>Progress Report:</th><th>Total Attend<br>Days</th><th>Present Days</th><th>Absent Days</th></tr></thead>
-          <tbody><tr><td></td><td>-</td><td>-</td><td>-</td></tr></tbody>
+          <tbody><tr><td></td><td><?= $attendance ? (int) $attendance['total_days'] : '-' ?></td><td><?= $attendance ? (int) $attendance['present_days'] : '-' ?></td><td><?= $attendance ? (int) $attendance['absent_days'] : '-' ?></td></tr></tbody>
         </table>
         <section class="grade-legend">
           <p>1.&nbsp;&nbsp; One Credit Hour equals 32 clock hours.</p>

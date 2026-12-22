@@ -334,6 +334,14 @@ th { background: #f7f9fc; color: #556176; font-size: 12px; text-transform: upper
 .student-result-list h2 {
   margin-bottom: 14px;
 }
+.attendance-filter {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+}
+.attendance-input {
+  width: 110px;
+  min-width: 110px;
+  text-align: center;
+}
 .admin-result-sheet {
   margin-top: 20px;
   min-height: 1120px;

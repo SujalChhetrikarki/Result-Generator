@@ -65,6 +65,9 @@ $birthDate = $student['date_of_birth']
     ? date('d/m/Y', strtotime($student['date_of_birth']))
     : '-';
 $issueDate = date('jS F, Y');
+$attendanceStmt = $pdo->prepare('SELECT * FROM attendance WHERE student_id=? AND term_id=?');
+$attendanceStmt->execute([$studentId, $termId]);
+$attendance = $attendanceStmt->fetch();
 ?>
 <!doctype html>
 <html lang="en">
@@ -124,7 +127,7 @@ foreach ($results as $row):
 
 <table class="progress-table">
   <thead><tr><th>Progress Report:</th><th>Total Attend<br>Days</th><th>Present Days</th><th>Absent Days</th></tr></thead>
-  <tbody><tr><td></td><td>-</td><td>-</td><td>-</td></tr></tbody>
+  <tbody><tr><td></td><td><?= $attendance ? (int) $attendance['total_days'] : '-' ?></td><td><?= $attendance ? (int) $attendance['present_days'] : '-' ?></td><td><?= $attendance ? (int) $attendance['absent_days'] : '-' ?></td></tr></tbody>
 </table>
 
 <section class="grade-legend">

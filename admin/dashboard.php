@@ -52,6 +52,7 @@ $counts = [
                 <li><a href="terms.php">Create an examination term</a></li>
                 <li><a href="students.php">Register students</a></li>
                 <li><a href="results.php">Enter marks</a></li>
+                <li><a href="attendance.php">Enter present and absent days</a></li>
                 <li><a href="view-results.php">View and print student report sheets</a></li>
             </ol>
         </section>

@@ -57,5 +57,18 @@ CREATE TABLE IF NOT EXISTS results (
     UNIQUE KEY student_subject_term (student_id, subject_id, term_id)
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS attendance (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    student_id INT UNSIGNED NOT NULL,
+    term_id INT UNSIGNED NOT NULL,
+    total_days INT UNSIGNED NOT NULL DEFAULT 0,
+    present_days INT UNSIGNED NOT NULL DEFAULT 0,
+    absent_days INT UNSIGNED NOT NULL DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY student_term_attendance (student_id, term_id),
+    CONSTRAINT fk_attendance_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    CONSTRAINT fk_attendance_term FOREIGN KEY (term_id) REFERENCES result_terms(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 INSERT IGNORE INTO users (role, username, password) VALUES
 ('admin', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.');
