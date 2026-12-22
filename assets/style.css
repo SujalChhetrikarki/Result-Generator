@@ -1,0 +1,113 @@
+:root {
+  --navy: #16324f;
+  --blue: #1d4ed8;
+  --blue-dark: #163b91;
+  --gold: #d4a72c;
+  --bg: #f3f6fa;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #687386;
+  --border: #dfe5ed;
+  --danger: #b42318;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--text); background: var(--bg); }
+input, select, button { font: inherit; }
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: linear-gradient(135deg, #edf3fa, #dce8f5); }
+.login-card { width: min(420px, 100%); background: white; border-radius: 14px; padding: 38px; box-shadow: 0 18px 45px rgba(22,50,79,.12); text-align: center; }
+.brand-mark { width: 62px; height: 62px; margin: 0 auto 14px; display: grid; place-items: center; border: 3px solid var(--gold); border-radius: 50%; background: var(--navy); color: white; font-weight: 800; letter-spacing: 1px; }
+.brand-mark.small { width: 38px; height: 38px; display: inline-grid; border-width: 2px; margin: 0; font-size: 12px; }
+.login-card h1 { margin: 8px 0 6px; font-size: 25px; }
+.muted { color: var(--muted); }
+.login-card form { text-align: left; margin-top: 24px; }
+.login-card label, .panel label { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; font-weight: 700; font-size: 13px; }
+input, select { width: 100%; border: 1px solid var(--border); border-radius: 7px; padding: 11px 12px; background: white; }
+.btn { display: inline-block; border: 0; border-radius: 7px; padding: 10px 16px; text-decoration: none; cursor: pointer; font-weight: 700; text-align: center; }
+.btn.primary { background: var(--blue); color: white; }
+.btn.primary:hover { background: var(--blue-dark); }
+.btn.outline { border: 1px solid var(--border); background: white; color: var(--text); }
+.btn.danger { background: #fff1f0; color: var(--danger); }
+.btn.small { padding: 6px 9px; font-size: 12px; }
+.btn.full { width: 100%; margin-top: 6px; }
+.login-help { margin: 20px 0 0; color: var(--muted); font-size: 12px; }
+.alert { margin: 12px 0; padding: 11px 13px; border-radius: 7px; background: #eef4ff; border: 1px solid #cadbff; }
+.alert.success { color: #155d32; background: #effaf3; border-color: #bee6cb; }
+.alert.danger { color: #8f1d18; background: #fff1f0; border-color: #f5c3bf; }
+.setup-summary { text-align: left; background: #f7f9fc; border-radius: 8px; padding: 10px 16px; }
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 230px 1fr; }
+.sidebar { background: var(--navy); color: white; padding: 20px 14px; display: flex; flex-direction: column; }
+.sidebar-brand { display: flex; align-items: center; gap: 9px; padding: 4px 8px 24px; font-weight: 800; }
+.sidebar nav { display: grid; gap: 4px; }
+.sidebar nav a, .logout { color: #dbe8f5; text-decoration: none; padding: 11px 12px; border-radius: 7px; }
+.sidebar nav a.active, .sidebar nav a:hover { background: rgba(255,255,255,.12); color: white; }
+.logout { margin-top: auto; border-top: 1px solid rgba(255,255,255,.12); }
+.main { width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 34px 50px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.page-header h1, .student-profile h1 { margin: 3px 0 0; }
+.eyebrow { margin: 0; color: var(--blue); text-transform: uppercase; letter-spacing: 1.2px; font-size: 11px; font-weight: 800; }
+.avatar, .profile-avatar { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: white; font-weight: 800; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; justify-content: space-between; align-items: end; }
+.stat-card span { color: var(--muted); }
+.stat-card strong { color: var(--blue); font-size: 30px; }
+.panel { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 16px; font-size: 17px; }
+.checklist { line-height: 2.2; }
+.checklist a { color: var(--blue); }
+.inline-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+.inline-form label { margin: 0; }
+.inline-form .btn { height: 41px; }
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
+.form-grid label { margin: 0; }
+.form-grid .wide { grid-column: 1 / -1; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: #f7f9fc; color: #556176; font-size: 12px; text-transform: uppercase; }
+.table-panel { overflow-x: auto; }
+.filter-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; }
+.filter-form label { margin: 0; }
+.mark-input { min-width: 78px; width: 78px; margin-right: 5px; }
+.remarks-input { min-width: 95px; width: 95px; margin-top: 5px; }
+.student-header { height: 68px; background: var(--navy); color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 38px; }
+.student-brand { display: flex; align-items: center; gap: 10px; }
+.logout-link { color: white; text-decoration: none; }
+.student-main { max-width: 1000px; margin: 0 auto; padding: 34px 24px; }
+.student-profile { display: flex; align-items: center; gap: 16px; padding: 22px; margin-bottom: 20px; background: white; border: 1px solid var(--border); border-radius: 10px; }
+.profile-avatar { width: 58px; height: 58px; flex: 0 0 auto; font-size: 22px; }
+.result-list { display: grid; gap: 10px; }
+.result-list article { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+.result-list p { margin: 3px 0 0; color: var(--muted); }
+.print-page { background: #dfe5ec; }
+.print-actions { max-width: 900px; margin: 18px auto 10px; display: flex; justify-content: flex-end; gap: 8px; }
+.report-sheet { width: min(900px, calc(100% - 24px)); margin: 0 auto 30px; background: white; min-height: 1100px; padding: 48px 54px; border: 1px solid #cbd4df; }
+.school-header { display: flex; align-items: center; justify-content: center; gap: 16px; border-bottom: 4px double var(--navy); padding-bottom: 18px; text-align: center; }
+.school-header h1 { margin: 0; color: var(--navy); }
+.school-header p { margin: 4px 0 0; color: var(--muted); }
+.student-info { display: grid; grid-template-columns: 1fr 1fr; margin: 28px 0 20px; border: 1px solid var(--border); }
+.student-info div { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.student-info div:nth-child(odd) { border-right: 1px solid var(--border); }
+.student-info span { color: var(--muted); font-size: 12px; }
+.report-table th { background: var(--navy); color: white; }
+.summary-row { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 20px; border: 1px solid var(--border); }
+.summary-row div { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-right: 1px solid var(--border); }
+.summary-row div:last-child { border-right: 0; }
+.summary-row span { color: var(--muted); font-size: 12px; }
+.signatures { display: flex; justify-content: space-between; margin-top: 90px; }
+.signatures div { width: 220px; border-top: 1px solid var(--text); text-align: center; padding-top: 8px; }
+@media (max-width: 800px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { min-height: auto; }
+  .sidebar nav { grid-template-columns: repeat(2, 1fr); }
+  .main { padding: 20px 16px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .inline-form, .form-grid, .filter-form { grid-template-columns: 1fr; }
+  .form-grid .wide { grid-column: auto; }
+  .report-sheet { padding: 30px 18px; }
+  .student-info { grid-template-columns: 1fr; }
+  .student-info div:nth-child(odd) { border-right: 0; }
+}
+@media print {
+  body { background: white; }
+  .print-actions, .logout-link { display: none; }
+  .report-sheet { width: 100%; min-height: 0; margin: 0; border: 0; }
+}
