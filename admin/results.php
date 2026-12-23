@@ -28,10 +28,10 @@ if (($_POST['action'] ?? '') === 'save') {
 
 $classes = $pdo->query('SELECT * FROM classes ORDER BY name, section')->fetchAll();
 $terms = $pdo->query('SELECT * FROM result_terms ORDER BY academic_year DESC, name')->fetchAll();
-$subjects = $pdo->query('SELECT * FROM subjects ORDER BY name')->fetchAll();
+$subjects = $pdo->query('SELECT * FROM subjects ORDER BY name ASC')->fetchAll();
 $students = [];
 if ($classId) {
-    $stmt = $pdo->prepare('SELECT * FROM students WHERE class_id = ? AND status = "Active" ORDER BY full_name');
+    $stmt = $pdo->prepare('SELECT * FROM students WHERE class_id = ? AND status = "Active" ORDER BY CAST(admission_number AS UNSIGNED) ASC, admission_number ASC, full_name ASC');
     $stmt->execute([$classId]);
     $students = $stmt->fetchAll();
 }

@@ -31,7 +31,7 @@ if (($_POST['action'] ?? '') === 'delete') {
 }
 
 $classes = $pdo->query('SELECT * FROM classes ORDER BY name, section')->fetchAll();
-$students = $pdo->query('SELECT s.*, c.name AS class_name, c.section FROM students s LEFT JOIN classes c ON c.id=s.class_id ORDER BY s.full_name')->fetchAll();
+$students = $pdo->query('SELECT s.*, c.name AS class_name, c.section FROM students s LEFT JOIN classes c ON c.id=s.class_id ORDER BY CAST(s.admission_number AS UNSIGNED) ASC, s.admission_number ASC')->fetchAll();
 ?>
 <!doctype html>
 <html lang="en">

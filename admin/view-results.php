@@ -12,11 +12,11 @@ $terms = $pdo->query('SELECT * FROM result_terms ORDER BY academic_year DESC, na
 $classes = $pdo->query('SELECT * FROM classes ORDER BY name, section')->fetchAll();
 
 if ($classId) {
-    $stmt = $pdo->prepare('SELECT s.* FROM students s WHERE s.class_id=? AND s.status="Active" ORDER BY s.full_name');
+    $stmt = $pdo->prepare('SELECT s.* FROM students s WHERE s.class_id=? AND s.status="Active" ORDER BY CAST(s.admission_number AS UNSIGNED) ASC, s.admission_number ASC, s.full_name ASC');
     $stmt->execute([$classId]);
     $students = $stmt->fetchAll();
 } else {
-    $students = $pdo->query('SELECT s.* FROM students s WHERE s.status="Active" ORDER BY s.full_name')->fetchAll();
+    $students = $pdo->query('SELECT s.* FROM students s WHERE s.status="Active" ORDER BY CAST(s.admission_number AS UNSIGNED) ASC, s.admission_number ASC, s.full_name ASC')->fetchAll();
 }
 
 $resultCounts = [];
@@ -44,7 +44,7 @@ if ($termId) {
     $term = $stmt->fetch();
 }
 if ($student && $term) {
-    $stmt = $pdo->prepare('SELECT r.*, s.name AS subject_name, s.code, s.max_marks FROM results r JOIN subjects s ON s.id=r.subject_id WHERE r.student_id=? AND r.term_id=? ORDER BY s.name');
+    $stmt = $pdo->prepare('SELECT r.*, s.name AS subject_name, s.code, s.max_marks FROM results r JOIN subjects s ON s.id=r.subject_id WHERE r.student_id=? AND r.term_id=? ORDER BY s.name ASC');
     $stmt->execute([$studentId, $termId]);
     $results = $stmt->fetchAll();
 }

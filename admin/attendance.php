@@ -52,7 +52,7 @@ $students = [];
 $attendanceByStudent = [];
 
 if ($classId) {
-    $stmt = $pdo->prepare('SELECT s.* FROM students s WHERE s.class_id=? AND s.status="Active" ORDER BY s.full_name');
+    $stmt = $pdo->prepare('SELECT s.* FROM students s WHERE s.class_id=? AND s.status="Active" ORDER BY CAST(s.admission_number AS UNSIGNED) ASC, s.admission_number ASC, s.full_name ASC');
     $stmt->execute([$classId]);
     $students = $stmt->fetchAll();
 }

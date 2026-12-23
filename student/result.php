@@ -18,7 +18,7 @@ if (!$student || !$term) {
     http_response_code(404);
     exit('Result not found.');
 }
-$stmt = $pdo->prepare('SELECT r.*, s.name AS subject_name, s.code, s.max_marks FROM results r JOIN subjects s ON s.id=r.subject_id WHERE r.student_id=? AND r.term_id=? ORDER BY s.name');
+$stmt = $pdo->prepare('SELECT r.*, s.name AS subject_name, s.code, s.max_marks FROM results r JOIN subjects s ON s.id=r.subject_id WHERE r.student_id=? AND r.term_id=? ORDER BY s.name ASC');
 $stmt->execute([$studentId, $termId]);
 $results = $stmt->fetchAll();
 
