@@ -1,13 +1,16 @@
 <?php
 require_once __DIR__ . '/../config.php';
 requireAdmin();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireCsrf();
+}
 $active = 'dashboard';
 $message = '';
 if (($_POST['action'] ?? '') === 'change_password') {
     $newPassword = $_POST['new_password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
-    if (strlen($newPassword) < 6) {
-        $message = 'Password must be at least 6 characters.';
+    if (strlen($newPassword) < 10) {
+        $message = 'Password must be at least 10 characters.';
     } elseif ($newPassword !== $confirmPassword) {
         $message = 'Passwords do not match.';
     } else {
@@ -61,8 +64,9 @@ $counts = [
             <?php if ($message): ?><div class="alert"><?= esc($message) ?></div><?php endif; ?>
             <form method="post" class="inline-form">
                 <input type="hidden" name="action" value="change_password">
-                <label>New Password<input type="password" name="new_password" minlength="6" required></label>
-                <label>Confirm Password<input type="password" name="confirm_password" minlength="6" required></label>
+                <input type="hidden" name="_csrf" value="<?= esc(csrfToken()) ?>">
+                <label>New Password<input type="password" name="new_password" minlength="10" required></label>
+                <label>Confirm Password<input type="password" name="confirm_password" minlength="10" required></label>
                 <button class="btn primary" type="submit">Change Password</button>
             </form>
         </section>

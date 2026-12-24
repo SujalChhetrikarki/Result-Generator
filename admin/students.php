@@ -1,11 +1,18 @@
 <?php
 require_once __DIR__ . '/../config.php';
 requireAdmin();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireCsrf();
+}
 $active = 'students';
 $message = '';
 
 if (($_POST['action'] ?? '') === 'add') {
-    $pdo->beginTransaction();
+    $password = $_POST['password'] ?? '';
+    if (strlen($password) < 10) {
+        $message = 'Student password must be at least 10 characters.';
+    } else {
+        $pdo->beginTransaction();
     try {
         $stmt = $pdo->prepare('INSERT INTO students (admission_number, full_name, gender, date_of_birth, class_id, parent_name, parent_phone, address) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
         $stmt->execute([
@@ -14,7 +21,6 @@ if (($_POST['action'] ?? '') === 'add') {
             trim($_POST['parent_name']), trim($_POST['parent_phone']), trim($_POST['address'])
         ]);
         $studentId = (int) $pdo->lastInsertId();
-        $password = $_POST['password'] !== '' ? $_POST['password'] : $_POST['admission_number'];
         $stmt = $pdo->prepare('INSERT INTO users (role, username, password, student_id) VALUES (?, ?, ?, ?)');
         $stmt->execute(['student', trim($_POST['admission_number']), password_hash($password, PASSWORD_DEFAULT), $studentId]);
         $pdo->commit();
@@ -22,6 +28,7 @@ if (($_POST['action'] ?? '') === 'add') {
     } catch (Throwable $e) {
         $pdo->rollBack();
         $message = 'Unable to register student. Check that the admission number is unique.';
+    }
     }
 }
 if (($_POST['action'] ?? '') === 'delete') {
@@ -44,6 +51,7 @@ $students = $pdo->query('SELECT s.*, c.name AS class_name, c.section FROM studen
 <section class="panel"><h2>Register Student</h2>
 <form method="post" class="form-grid">
 <input type="hidden" name="action" value="add">
+<input type="hidden" name="_csrf" value="<?= esc(csrfToken()) ?>">
 <label>Admission Number<input name="admission_number" required></label>
 <label>Full Name<input name="full_name" required></label>
 <label>Gender<select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></label>
@@ -51,11 +59,11 @@ $students = $pdo->query('SELECT s.*, c.name AS class_name, c.section FROM studen
 <label>Class<select name="class_id"><option value="">Not assigned</option><?php foreach ($classes as $c): ?><option value="<?= (int) $c['id'] ?>"><?= esc($c['name'] . ($c['section'] ? ' - ' . $c['section'] : '')) ?></option><?php endforeach; ?></select></label>
 <label>Parent / Guardian<input name="parent_name"></label>
 <label>Parent Phone<input name="parent_phone"></label>
-<label>Login Password <small>(blank uses admission number)</small><input type="text" name="password"></label>
+<label>Login Password <small>(minimum 10 characters)</small><input type="password" name="password" minlength="10" required></label>
 <label class="wide">Address<input name="address"></label>
 <button class="btn primary wide" type="submit">Register Student</button>
 </form></section>
 <section class="panel table-panel"><table><thead><tr><th>Admission No.</th><th>Name</th><th>Class</th><th>Gender</th><th></th></tr></thead><tbody>
-<?php foreach ($students as $row): ?><tr><td><?= esc($row['admission_number']) ?></td><td><?= esc($row['full_name']) ?></td><td><?= esc($row['class_name'] ? $row['class_name'] . ($row['section'] ? ' - ' . $row['section'] : '') : '-') ?></td><td><?= esc($row['gender']) ?></td><td><form method="post" onsubmit="return confirm('Delete this student and their login?')"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int) $row['id'] ?>"><button class="btn danger small">Delete</button></form></td></tr><?php endforeach; ?>
+<?php foreach ($students as $row): ?><tr><td><?= esc($row['admission_number']) ?></td><td><?= esc($row['full_name']) ?></td><td><?= esc($row['class_name'] ? $row['class_name'] . ($row['section'] ? ' - ' . $row['section'] : '') : '-') ?></td><td><?= esc($row['gender']) ?></td><td><form method="post" onsubmit="return confirm('Delete this student and their login?')"><input type="hidden" name="_csrf" value="<?= esc(csrfToken()) ?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int) $row['id'] ?>"><button class="btn danger small">Delete</button></form></td></tr><?php endforeach; ?>
 </tbody></table></section>
 </main></div></body></html>

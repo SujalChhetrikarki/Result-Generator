@@ -70,5 +70,3 @@ CREATE TABLE IF NOT EXISTS attendance (
     CONSTRAINT fk_attendance_term FOREIGN KEY (term_id) REFERENCES result_terms(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
-INSERT IGNORE INTO users (role, username, password) VALUES
-('admin', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.');

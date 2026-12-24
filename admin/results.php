@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/../config.php';
 requireAdmin();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireCsrf();
+}
 $active = 'results';
 $message = '';
 $classId = (int) ($_POST['class_id'] ?? $_GET['class_id'] ?? 0);
@@ -52,6 +55,7 @@ if ($classId) {
 <?php if ($students && $termId): ?>
 <form method="post" class="panel table-panel">
 <input type="hidden" name="action" value="save"><input type="hidden" name="class_id" value="<?= $classId ?>"><input type="hidden" name="term_id" value="<?= $termId ?>">
+<input type="hidden" name="_csrf" value="<?= esc(csrfToken()) ?>">
 <table><thead><tr><th>Student</th><?php foreach ($subjects as $s): ?><th><?= esc($s['name']) ?><small>/<?= (int) $s['max_marks'] ?></small></th><?php endforeach; ?></tr></thead><tbody>
 <?php foreach ($students as $student): ?>
 <tr><td><strong><?= esc($student['full_name']) ?></strong><br><small><?= esc($student['admission_number']) ?></small></td>

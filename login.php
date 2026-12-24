@@ -12,6 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: install.php');
         exit;
     }
+    requireCsrf();
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
     $stmt = $pdo->prepare('SELECT id, role, username, password, student_id FROM users WHERE username = ?');
@@ -19,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user['password'])) {
+        session_regenerate_id(true);
         $_SESSION['user'] = [
             'id' => (int) $user['id'],
             'role' => $user['role'],
@@ -46,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p class="muted">Sign in to your result portal</p>
     <?php if ($error): ?><div class="alert danger"><?= esc($error) ?></div><?php endif; ?>
     <form method="post" autocomplete="on">
+        <input type="hidden" name="_csrf" value="<?= esc(csrfToken()) ?>">
         <label>Username
             <input type="text" name="username" required autofocus>
         </label>

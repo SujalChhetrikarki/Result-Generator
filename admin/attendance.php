@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/../config.php';
 requireAdmin();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireCsrf();
+}
 $active = 'attendance';
 $message = '';
 
@@ -113,6 +116,7 @@ if ($termId && $students) {
         <input type="hidden" name="action" value="save">
         <input type="hidden" name="class_id" value="<?= $classId ?>">
         <input type="hidden" name="term_id" value="<?= $termId ?>">
+        <input type="hidden" name="_csrf" value="<?= esc(csrfToken()) ?>">
         <table>
           <thead>
             <tr><th>Student</th><th>Present Days</th><th>Absent Days</th><th>Total Days</th></tr>
